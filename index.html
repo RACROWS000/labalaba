@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Labalaba: untung asli per produk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Masukkan laporan Shopee atau TikTok Shop, isi modalnya, lalu lihat untung asli dari setiap produk. Datanya tetap di browsermu.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<svg width="0" height="0" hidden aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 0v8"/><path d="M13 12 8 7 4.5 10M12 15 6 13.5 2.5 17M12 18 6 20 4 25M13 21 9.5 25.5 10 30M19 12l5-5 3.5 3M20 15l6-1.5 3.5 3.5M20 18l6 2 2 5M19 21l3.5 4.5L22 30"/></g><circle cx="16" cy="11" r="3" fill="currentColor"/><ellipse cx="16" cy="18.5" rx="4.3" ry="5.3" fill="currentColor"/></symbol>
+  <symbol id="i-ringkasan" viewBox="0 0 24 24"><path d="M3 20h18M6 20v-8M12 20V5M18 20v-5"/></symbol>
+  <symbol id="i-produk" viewBox="0 0 24 24"><path d="M4 4h8l8.5 8.5-8 8L4 12zM8.5 8.5h.01"/></symbol>
+  <symbol id="i-harga" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9M15 6h6v6"/></symbol>
+  <symbol id="i-biaya" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"/></symbol>
+  <symbol id="i-laporan" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6"/></symbol>
+</svg>
+<input type="file" id="pilih" accept=".xlsx,.csv" multiple hidden aria-label="File laporan">
+
+<!-- Halaman depan -->
+<div id="depan">
+  <header class="atas"><div class="wadah">
+    <a class="merek" href="#isi"><svg aria-hidden="true"><use href="#logo"/></svg>Labalaba</a>
+    <nav aria-label="Menu utama"><a href="#anatomi">Yang dihitung</a><a href="#cara">Ambil laporan</a><a href="#tanya">Tanya jawab</a></nav>
+  </div></header>
+  <main id="isi">
+    <section class="hero">
+      <div class="wadah">
+        <div class="kata">
+          <h1>Omzet besar, untungnya berapa?</h1>
+          <p>Labalaba membaca laporan Shopee dan TikTok Shop, mengurangi semua potongan, modal, kemasan, dan iklan, lalu menunjukkan untung bersih tiap produk.</p>
+          <div class="ajak">
+            <button class="tombol utama" type="button" data-buka aria-describedby="janji">Pilih file laporan</button>
+            <button class="tombol garis" type="button" data-coba>Buka toko contoh</button>
+          </div>
+          <p class="janji" id="janji">Bisa juga seret file .xlsx atau .csv ke halaman ini. Filemu dibaca di browser ini dan tidak dikirim ke mana pun.</p>
+        </div>
+        <figure class="cuplikan">
+          <figcaption><span>Toko contoh, November 2026</span><span>Angka karangan</span></figcaption>
+          <div><p class="besar" id="cUntung"></p>
+          <p class="bantu" id="cJelas"></p>
+          <div id="cArus"></div></div>
+          <div><h2 class="kecilJudul">Untung per hari</h2>
+          <div class="grafik" id="cTren"></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="anatomi" id="anatomi" aria-labelledby="jAnatomi"><div class="wadah">
+      <div class="pengantar"><h2 id="jAnatomi">Yang paling laris belum tentu yang menghasilkan</h2><p id="pAnatomi"></p></div>
+      <div class="nota" id="nota"></div>
+    </div></section>
+
+    <section class="cara" id="cara" aria-labelledby="jCara"><div class="wadah">
+      <div class="pengantar"><h2 id="jCara">Siapkan dua file, untuk tanggal yang sama</h2><p>Unduh dari komputer. Nama menunya bisa sedikit berbeda di akunmu.</p></div>
+      <table class="tabelCara" id="tabelCara">
+        <thead><tr><th scope="col">File</th><th scope="col">Shopee</th><th scope="col">TikTok Shop dan Tokopedia</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Daftar pesanan<small>Produk, jumlah, dan harga jual</small></th><td data-l="Shopee">Pesanan Saya, pilih tanggal, Export</td><td data-l="TikTok Shop dan Tokopedia">Pesanan, Kelola Pesanan, Ekspor</td></tr>
+          <tr><th scope="row">Laporan penghasilan<small>Uang yang benar-benar kamu terima</small></th><td data-l="Shopee">Keuangan, Penghasilan Saya, Sudah Dilepas, Export</td><td data-l="TikTok Shop dan Tokopedia">Keuangan, Penarikan, Ekspor</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="tanya" id="tanya" aria-labelledby="jTanya"><div class="wadah">
+      <h2 id="jTanya">Sebelum memasukkan laporan tokomu</h2>
+      <div>
+        <details open><summary>Ke mana perginya data penjualanku?</summary><p>Tidak keluar dari perangkatmu. File dibuka oleh browsermu sendiri. Nama, alamat, dan nomor telepon pembeli tidak diambil. Daftar produk, nomor pesanan, modal, dan biaya disimpan di browser ini supaya kamu tidak perlu mengunggah ulang, dan bisa kamu hapus kapan saja.</p></details>
+        <details><summary>Dari mana angka potongan marketplace?</summary><p>Dari laporan penghasilanmu sendiri: harga jual dikurangi uang yang masuk. Labalaba tidak memakai tabel tarif, jadi hitungannya tetap benar walau tarif admin berubah.</p></details>
+        <details><summary>Bagaimana kalau aku baru punya daftar pesanan?</summary><p>Tetap bisa. Potongannya dihitung dengan perkiraan yang bisa kamu ubah, dan hasilnya ditandai sebagai perkiraan sampai laporan penghasilannya kamu tambahkan.</p></details>
+        <details><summary>Apa yang belum dihitung?</summary><p>Pajak, gaji, sewa, dan pesanan yang uangnya belum cair.</p></details>
+      </div>
+    </div></section>
+
+    <section class="tutup"><div class="wadah"><div><h2>Cek bulan lalu dulu</h2><p>Satu bulan penjualan sudah cukup untuk melihat produk mana yang perlu naik harga.</p></div><button class="tombol utama" type="button" data-buka>Pilih file laporan</button></div></section>
+  </main>
+  <footer class="bawah"><div class="wadah"><p>Labalaba bukan bagian dari Shopee, TikTok Shop, atau Tokopedia.</p></div></footer>
+</div>
+
+<!-- Aplikasi -->
+<div id="papan" class="papan" hidden>
+  <aside class="samping">
+    <a class="merek" href="#ringkasan"><svg aria-hidden="true"><use href="#logo"/></svg>Labalaba</a>
+    <nav aria-label="Menu aplikasi" id="menu">
+      <a href="#ringkasan"><svg aria-hidden="true"><use href="#i-ringkasan"/></svg>Ringkasan</a>
+      <a href="#produk"><svg aria-hidden="true"><use href="#i-produk"/></svg>Produk<span class="lencana" id="nKosong" hidden></span></a>
+      <a href="#harga"><svg aria-hidden="true"><use href="#i-harga"/></svg>Harga</a>
+      <a href="#biaya"><svg aria-hidden="true"><use href="#i-biaya"/></svg>Biaya</a>
+      <a href="#laporan"><svg aria-hidden="true"><use href="#i-laporan"/></svg>Laporan</a>
+    </nav>
+    <div class="mini" id="mini"></div>
+  </aside>
+
+  <main class="kerja" id="kerja">
+    <div class="pitaContoh" id="pitaContoh" hidden><p>Ini toko contoh dengan angka karangan.</p><div><button type="button" class="tombol utama pendek" data-buka>Pakai laporanku</button><button type="button" class="taut" id="tutupContoh">Keluar</button></div></div>
+
+    <section class="layar" data-layar="ringkasan" aria-labelledby="judulHasil" hidden>
+      <div class="kepalaHasil">
+        <div><p class="periode" id="periode"></p><h1 id="judulHasil" tabindex="-1"></h1><p class="jelas" id="jelas"></p></div>
+        <dl class="angka" id="angka"></dl>
+      </div>
+      <div class="langkah" id="langkah"></div>
+      <div class="kisi">
+        <section class="panel lebar" aria-labelledby="jTren">
+          <div class="judulPanel"><h2 id="jTren">Hari demi hari</h2><div class="pilihan" role="group" aria-label="Data yang ditampilkan"><button type="button" data-tren="untung" aria-pressed="true">Untung</button><button type="button" data-tren="omzet" aria-pressed="false">Penjualan</button></div></div>
+          <p class="bantu" id="kataTren"></p><div class="grafik" id="tren"></div>
+        </section>
+        <section class="panel" aria-labelledby="jArus"><div class="judulPanel"><h2 id="jArus">Ke mana uang penjualan pergi</h2></div><div id="arus"></div></section>
+        <section class="panel penuh" aria-labelledby="jSumbang"><div class="judulPanel"><h2 id="jSumbang">Penyumbang untung dan rugi</h2></div><div id="sumbang"></div></section>
+      </div>
+    </section>
+
+    <section class="layar" data-layar="produk" aria-labelledby="jProduk" hidden>
+      <div class="kepala"><div><h1 id="jProduk" tabindex="-1">Produk dan modal</h1><p id="kataProduk"></p></div>
+        <div class="alat"><button class="tombol kecil" type="button" id="tempel">Tempel modal dari Excel</button><button class="tombol kecil" type="button" id="salin">Salin tabel</button></div></div>
+      <div class="maju" id="maju" hidden></div>
+      <div class="panel">
+        <div class="saring">
+          <div class="pilihan" id="saring" role="group" aria-label="Saring status"></div>
+          <label><span class="sr">Cari produk</span><input type="search" id="cari" placeholder="Cari nama atau SKU"></label>
+          <label class="urutHp"><span class="sr">Urutkan</span><select id="urut"></select></label>
+        </div>
+        <table id="tabel"><thead><tr id="kepalaTabel"></tr></thead><tbody id="baris"></tbody></table>
+        <p id="nihil" hidden>Tidak ada produk yang cocok.</p>
+        <button class="tombol kecil" type="button" id="lagi" hidden></button>
+      </div>
+    </section>
+
+    <section class="layar" data-layar="harga" aria-labelledby="jHarga" hidden>
+      <div class="kepala"><div><h1 id="jHarga" tabindex="-1">Coba harga baru</h1><p id="kataHarga"></p></div>
+        <div class="alat"><button class="tombol kecil" type="button" id="kembali">Kembalikan ke saran</button><button class="tombol kecil" type="button" id="salinHarga">Salin harga baru</button></div></div>
+      <div class="dampak" id="dampak"></div>
+      <div class="panel">
+        <div class="saring"><div class="pilihan" role="group" aria-label="Produk yang ditampilkan"><button type="button" data-harga="perlu" aria-pressed="true">Perlu dinaikkan</button><button type="button" data-harga="semua" aria-pressed="false">Semua produk</button></div></div>
+        <div id="tabelHarga"></div>
+      </div>
+    </section>
+
+    <section class="layar" data-layar="biaya" aria-labelledby="jBiaya" hidden>
+      <div class="kepala"><div><h1 id="jBiaya" tabindex="-1">Biaya di luar laporan</h1><p>Marketplace tidak tahu biaya ini, jadi kamu yang mengisi. Semua angka langsung ikut berubah.</p></div></div>
+      <form id="atur" class="panel" autocomplete="off">
+        <div class="satuBiaya"><div><label for="kemasan">Kemasan per pesanan</label><p class="bantu">Plastik, kardus, lakban, dan kartu ucapan.</p></div><span class="isian"><i>Rp</i><input id="kemasan" inputmode="numeric"></span><p class="efek" id="eKemasan"></p></div>
+        <div class="satuBiaya"><div><label for="iklan">Iklan selama periode ini</label><p class="bantu">Isi 0 kalau sudah dipotong di laporan penghasilan.</p></div><span class="isian"><i>Rp</i><input id="iklan" inputmode="numeric"></span><p class="efek" id="eIklan"></p></div>
+        <div class="satuBiaya"><div><label for="target">Target untung</label><p class="bantu">Persen dari harga jual. Dipakai untuk menandai produk dan menghitung saran harga.</p></div><span class="isian"><input id="target" inputmode="decimal"><i>%</i></span><p class="efek" id="eTarget"></p></div>
+        <div class="satuBiaya kira"><div><label for="kiraPersen">Perkiraan potongan marketplace</label><p class="bantu">Hanya untuk pesanan tanpa laporan penghasilan.</p></div><span class="isian"><input id="kiraPersen" inputmode="decimal"><i>%</i></span><p class="efek"></p></div>
+        <div class="satuBiaya kira"><div><label for="kiraTetap">Biaya tetap per pesanan</label><p class="bantu">Misalnya biaya proses pesanan. Hanya untuk perkiraan.</p></div><span class="isian"><i>Rp</i><input id="kiraTetap" inputmode="numeric"></span><p class="efek"></p></div>
+        <label class="centang"><input type="checkbox" id="returBaik"><span>Barang retur masih bisa dijual lagi<small>Hilangkan centang kalau barang retur biasanya rusak, supaya modalnya ikut dihitung.</small></span></label>
+      </form>
+    </section>
+
+    <section class="layar" data-layar="laporan" aria-labelledby="jLaporan" hidden>
+      <div class="kepala"><div><h1 id="jLaporan" tabindex="-1">Laporan yang dipakai</h1><p>Tambahkan bulan atau toko lain kapan saja. Pesanan yang sama tidak dihitung dua kali.</p></div></div>
+      <div class="panel" id="berkas"></div>
+      <button type="button" class="jatuh" data-buka><b>Tambah laporan</b><span>Klik untuk memilih, atau seret file .xlsx atau .csv ke sini</span></button>
+      <div class="panel" id="luar"></div>
+      <details class="panel lipat"><summary>Cara mengambil laporan</summary><div id="caraLagi"></div></details>
+      <div class="panel bawahLaporan"><h2>Data di browser ini</h2><p class="bantu">Laporan, modal, dan biaya disimpan di perangkat ini saja.</p><button type="button" class="tombol kecil" id="hapus">Hapus semua data</button></div>
+    </section>
+  </main>
+</div>
+
+<div class="kabar" id="kabar" role="status" aria-live="polite"></div>
+
+<dialog id="dlgKolom" aria-labelledby="jKolom"><form method="dialog"><h2 id="jKolom">Cocokkan kolomnya</h2><p id="pKolom"></p><div id="isiKolom"></div><p class="salah" id="sKolom" role="alert"></p><div class="aksi"><button class="tombol kecil" value="batal">Batal</button><button class="tombol utama" id="okKolom" type="button">Pakai kolom ini</button></div></form></dialog>
+<dialog id="dlgTempel" aria-labelledby="jTempel"><form method="dialog"><h2 id="jTempel">Tempel modal dari Excel</h2><p>Salin dua kolom: SKU atau nama produk, lalu modalnya. Satu produk per baris.</p><label for="teksTempel">Daftar modal</label><textarea id="teksTempel" rows="8" placeholder="KPS-HTM-L&#9;34500"></textarea><p class="salah" id="sTempel" role="alert"></p><div class="aksi"><button class="tombol kecil" value="batal">Batal</button><button class="tombol utama" id="okTempel" type="button">Isi modalnya</button></div></form></dialog>
+<dialog id="dlgHapus" aria-labelledby="jHapus"><form method="dialog"><h2 id="jHapus">Hapus semua data?</h2><p>Laporan, modal, dan biaya akan hilang dari browser ini dan tidak bisa dikembalikan. File aslinya di komputermu tidak ikut terhapus.</p><div class="aksi"><button class="tombol kecil" value="batal">Batal</button><button class="tombol bahaya" id="okHapus" type="button">Hapus semua</button></div></form></dialog>
+
+<script src="js/baca.js"></script>
+<script src="js/kenali.js"></script>
+<script src="js/hitung.js"></script>
+<script src="js/contoh.js"></script>
+<script src="js/grafik.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
